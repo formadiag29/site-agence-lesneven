@@ -189,7 +189,7 @@ var i = 0;
 function suivant(){
 if (i >= JEUX.length) return Promise.resolve(null);
 var jeu = JEUX[i++];
-var url = API + jeu + "/lines?size=1&select=" + CHAMPS + "&qs=" + encodeURIComponent('numero_dpe:"' + numero + '"');
+var url = API + jeu + "/" + "lines?size=1&select=" + CHAMPS + "&qs=" + encodeURIComponent('numero_dpe:"' + numero + '"');
 return lire(url).then(function(j){
 if (j.results && j.results.length){ j.results[0]._jeu = jeu; return j.results[0]; }
 return suivant();
@@ -206,7 +206,7 @@ var cle = d._jeu + date.slice(0, 7);
 if (cacheCoef[cle]) return Promise.resolve(cacheCoef[cle]);
 var a = date.slice(0, 8) + "01", fin = new Date(Date.UTC(+date.slice(0, 4), +date.slice(5, 7), 0));
 var b = fin.toISOString().slice(0, 10);
-var url = API + d._jeu + "/lines?size=60&sort=_rand&select=conso_5_usages_ep,conso_5_usages_ef&qs=" +
+var url = API + d._jeu + "/" + "lines?size=60&sort=_rand&select=conso_5_usages_ep,conso_5_usages_ef&qs=" +
 encodeURIComponent('date_etablissement_dpe:[' + a + ' TO ' + b + '] AND type_energie_n1:"Électricité" AND NOT _exists_:type_energie_n2');
 return lire(url).then(function(j){
 var votes = {"1.7": 0, "1.9": 0, "2.3": 0}, total = 0;
