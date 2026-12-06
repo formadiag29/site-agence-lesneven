@@ -1,0 +1,37 @@
+name: Surveillance des sites (Playwright)
+
+on:
+  schedule:
+    - cron: '17 6 * * *'          # chaque matin vers 7 h 17 (heure de Paris en hiver)
+  workflow_run:
+    workflows: ['pages build and deployment']
+    types: [completed]            # après chaque publication du site
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  tests:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    defaults:
+      run:
+        working-directory: .github/playwright
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-node@v6
+        with:
+          node-version: lts/*
+      - name: Installer Playwright
+        run: npm ci
+      - name: Installer le navigateur
+        run: npx playwright install --with-deps chromium
+      - name: Tester les sites en ligne
+        run: npx playwright test
+      - uses: actions/upload-artifact@v5
+        if: ${{ !cancelled() }}
+        with:
+          name: rapport-playwright
+          path: .github/playwright/playwright-report/
+          retention-days: 30

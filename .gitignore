@@ -1,0 +1,3 @@
+node_modules/
+.github/playwright/playwright-report/
+.github/playwright/test-results/

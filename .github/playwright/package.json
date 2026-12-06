@@ -1,0 +1,7 @@
+{
+  "name": "surveillance-sites-arliane",
+  "private": true,
+  "description": "Tests automatiques des sites en ligne (sas-liberge.fr et simulateur DPE 2027)",
+  "scripts": { "test": "playwright test" },
+  "devDependencies": { "@playwright/test": "1.65.2" }
+}
