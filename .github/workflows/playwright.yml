@@ -18,10 +18,10 @@ jobs:
       run:
         working-directory: .github/playwright
     steps:
+      - uses: actions/checkout@v6
       - name: Attendre la publication du site
         if: github.event_name == 'push'
         run: sleep 180
-      - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
           node-version: lts/*
