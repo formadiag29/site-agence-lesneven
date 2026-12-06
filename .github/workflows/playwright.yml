@@ -3,9 +3,8 @@ name: Surveillance des sites (Playwright)
 on:
   schedule:
     - cron: '17 6 * * *'          # chaque matin vers 7 h 17 (heure de Paris en hiver)
-  workflow_run:
-    workflows: ['pages build and deployment']
-    types: [completed]            # après chaque publication du site
+  push:
+    branches: [main]              # après chaque publication du site (on laisse GitHub Pages publier d'abord)
   workflow_dispatch:
 
 permissions:
@@ -19,6 +18,9 @@ jobs:
       run:
         working-directory: .github/playwright
     steps:
+      - name: Attendre la publication du site
+        if: github.event_name == 'push'
+        run: sleep 180
       - uses: actions/checkout@v6
       - uses: actions/setup-node@v6
         with:
