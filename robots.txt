@@ -2,12 +2,16 @@
 # Moteurs de recherche et moteurs de recherche des assistants IA : autorisés
 User-agent: *
 Allow: /
+# Adresses techniques du simulateur DPE (appels à l'API ADEME), sans page correspondante
+Disallow: /lines
 
 User-agent: Googlebot
 Allow: /
+Disallow: /lines
 
 User-agent: Bingbot
 Allow: /
+Disallow: /lines
 
 # ChatGPT Search (OpenAI) : indexation pour la recherche, et consultation à la demande d'un utilisateur
 User-agent: OAI-SearchBot
