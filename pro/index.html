@@ -102,14 +102,8 @@
 /* ===== DISPONIBILITÉS : seule partie à mettre à jour à la main =====
    Un créneau = { jour: "Jeudi 3 décembre", moment: "matin", secteur: "Tout le secteur" }
    Liste vide = message « Contactez notre agence ». */
-var PRO_MAJ = "25 novembre 2026";
-var PRO_CRENEAUX = [
-  { jour: "Lundi 30 novembre", moment: "après-midi", secteur: "Tout le secteur" },
-  { jour: "Mardi 1er décembre", moment: "après-midi", secteur: "Tout le secteur" },
-  { jour: "Mercredi 2 décembre", moment: "matin", secteur: "Tout le secteur" },
-  { jour: "Mercredi 2 décembre", moment: "après-midi", secteur: "Tout le secteur" },
-  { jour: "Jeudi 3 décembre", moment: "matin", secteur: "Tout le secteur" }
-];
+var PRO_MAJ = "30 décembre 2026";
+var PRO_CRENEAUX = [];
 /* ================================================================== */
 (function(){
   var $ = function(id){ return document.getElementById(id); }, choisi = null, box = $("pro-creneaux");
