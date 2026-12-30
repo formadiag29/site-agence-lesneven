@@ -99,20 +99,23 @@
 </div>
 </main>
 <script>
-/* ===== DISPONIBILITÉS : seule partie à mettre à jour à la main =====
-   Un créneau = { jour: "Jeudi 3 décembre", moment: "matin", secteur: "Tout le secteur" }
-   Liste vide = message « Contactez notre agence ». */
-var PRO_MAJ = "30 décembre 2026";
+/* ===== DISPONIBILITÉS : lues en direct dans le planning de l'agence (Bativia) =====
+   Le site ne reçoit que des demi-journées : ni nom, ni adresse, ni planning.
+   Sans réponse, ou sans créneau : message « Contactez notre agence ». */
+var PRO_DISPOS = "https://crm-production-c0b0.up.railway.app/api/public/iZk40AFdY_9-PXN9/disponibilites";
 var PRO_CRENEAUX = [];
 /* ================================================================== */
 (function(){
   var $ = function(id){ return document.getElementById(id); }, choisi = null, box = $("pro-creneaux");
-  if (!PRO_CRENEAUX.length){
+  function aucun(){
+    box.textContent = ""; $("pro-maj").textContent = "";
     var p = document.createElement("p");
     p.textContent = "Contactez notre agence pour connaître nos prochaines disponibilités : 02 98 46 39 01.";
     box.appendChild(p);
-  } else {
-    $("pro-maj").textContent = "Mises à jour le " + PRO_MAJ + ". Cliquez sur un créneau pour le joindre à votre demande ; nous le confirmons par téléphone.";
+  }
+  function affiche(){
+    box.textContent = "";
+    $("pro-maj").textContent = "Disponibilités à jour, lues à l'instant dans notre planning. Cliquez sur un créneau pour le joindre à votre demande ; nous le confirmons par téléphone.";
     PRO_CRENEAUX.forEach(function(c, i){
       var b = document.createElement("button"); b.type = "button"; b.className = "pro-creneau"; b.setAttribute("aria-pressed", "false");
       var t = document.createElement("strong"); t.textContent = c.jour + ", " + c.moment;
@@ -125,6 +128,13 @@ var PRO_CRENEAUX = [];
       box.appendChild(b);
     });
   }
+  aucun();
+  if (window.fetch) fetch(PRO_DISPOS).then(function(r){ return r.ok ? r.json() : null; }).then(function(j){
+    var l = j && j.actif && Array.isArray(j.creneaux) ? j.creneaux.slice(0, 5) : [];
+    PRO_CRENEAUX = l.filter(function(c){ return c && typeof c.jour === "string" && (c.moment === "matin" || c.moment === "après-midi"); })
+      .map(function(c){ return { jour: c.jour.charAt(0).toUpperCase() + c.jour.slice(1), moment: c.moment, secteur: "Tout le secteur" }; });
+    if (PRO_CRENEAUX.length) affiche();
+  }).catch(function(){ /* planning injoignable : le message de contact reste affiché */ });
   function lib(id){ var s = $(id); return s.options[s.selectedIndex].text; }
   function liste(){
     var items = document.querySelectorAll("#qd-res li a");
